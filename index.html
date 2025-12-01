@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>팀 공유 To-Do</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+  <div class="header-inner">
+    <div class="logo-badge">
+      <span>✔</span>
+    </div>
+    <div class="title-wrap">
+      <h1>
+        <span class="title-main">팀 공유</span>
+        <span class="title-accent">To-Do</span>
+      </h1>
+      <p class="title-sub">팀 업무를 한눈에 정리하는 공유 보드</p>
+    </div>
+  </div>
+</header>
+
+
+  <main class="container">
+    <!-- 할 일 추가 폼 -->
+    <section class="todo-form-section">
+      <h2>할 일 추가</h2>
+      <form id="todoForm">
+        <div class="form-row">
+          <label for="titleInput">제목</label>
+          <input type="text" id="titleInput" required>
+        </div>
+
+        <div class="form-row">
+          <label for="assigneeInput">담당자</label>
+          <input type="text" id="assigneeInput" placeholder="예: 홍길동" required>
+        </div>
+
+        <div class="form-row">
+          <label for="dueDateInput">마감일</label>
+          <input type="date" id="dueDateInput">
+        </div>
+
+        <div class="form-row">
+          <label for="statusInput">상태</label>
+          <select id="statusInput">
+            <option value="todo">할 일</option>
+            <option value="in_progress">진행중</option>
+            <option value="done">완료</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="priorityInput">우선순위</label>
+          <select id="priorityInput">
+            <option value="medium">보통</option>
+            <option value="high">높음</option>
+            <option value="low">낮음</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn primary">추가</button>
+      </form>
+    </section>
+
+    <!-- 필터 영역 -->
+    <section class="filters-section">
+      <h2>필터</h2>
+      <div class="filters-row">
+        <div class="filter-item">
+          <label for="statusFilter">상태</label>
+          <select id="statusFilter">
+            <option value="all">전체</option>
+            <option value="todo">할 일</option>
+            <option value="in_progress">진행중</option>
+            <option value="done">완료</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="assigneeFilter">담당자</label>
+          <select id="assigneeFilter">
+            <option value="all">전체</option>
+            <!-- JS로 자동 채움 -->
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 할 일 목록 -->
+    <section class="todo-list-section">
+      <h2>할 일 목록 <span id="todoCount" class="todo-count"></span></h2>
+      <ul id="todoList" class="todo-list">
+        <!-- JS로 아이템이 여기 들어감 -->
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="js/web.js"></script>
+</body>
+</html>
